@@ -1,0 +1,19 @@
+/* ---------------------------------------------------------------
+   Google's AI Overview
+   --------------------------------------------------------------- */
+div:has(#m-x-content):not(:has(#tvcap)):not(:has(#rso)):not(:has(#search)):not(:has(#botstuff)) {
+    display: none !important;
+}
+
+/* Backstop: if the structural rule above ever stops matching, at least
+   blank the overview body itself. */
+#m-x-content { display: none !important; margin: 0 !important; padding: 0 !important; }
+
+div[role="listitem"]:has(a[href*="udm=50"]) {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------
+   Brave's AI overview box
+   --------------------------------------------------------------- */
+#llm-snippet { display: none !important; }

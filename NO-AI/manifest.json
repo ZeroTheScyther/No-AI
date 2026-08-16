@@ -1,7 +1,22 @@
 {
     "manifest_version": 3,
     "name": "No-AI",
-    "version": "1.0",
+    "version": "1.1",
+    "description": "Block AI Overviews on Google and Brave Search for a cleaner, more focused browsing experience. Get back to traditional search results without AI-generated summaries taking over the page.",
+    "permissions": ["storage"],
+    "icons": {
+        "16": "icon16.png",
+        "48": "icon48.png",
+        "128": "icon128.png"
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "icon16.png",
+            "48": "icon48.png",
+            "128": "icon128.png"
+        }
+    },
     "content_scripts": [
         {
             "matches": ["*://*.google.com/search*",
@@ -47,11 +62,8 @@
                         "*://search.brave.com/search*"
                         ],
             "css": ["hide.css"],
-            "icons": {
-                "16": "icon16.png",
-                "48": "icon48.png",
-                "128": "icon128.png"
-            }
+            "js": ["toggle.js"],
+            "run_at": "document_start"
         }
     ]
 }

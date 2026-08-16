@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg: #16171b;
+    --card: #23252b;
+    --card-line: #32343c;
+    --text: #e9eaed;
+    --muted: #9a9ca3;
+    --accent: #2f80f5;
+    --track: #4b4d55;
+    --kofi: #ff5e5b;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { color-scheme: dark; }
+
+  body {
+    width: 250px;
+    margin: 0;
+    padding: 14px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .header h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+
+  .logo {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    color: var(--accent);
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-line);
+    border-radius: 10px;
+    padding: 4px;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .row:hover { background: rgba(255, 255, 255, 0.05); }
+
+  .row input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    margin: 0;
+  }
+
+  .switch {
+    position: relative;
+    flex: none;
+    width: 36px;
+    height: 20px;
+    border-radius: 10px;
+    background: var(--track);
+    transition: background 0.18s ease;
+  }
+
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 0.18s ease;
+  }
+
+  .row input:checked + .switch { background: var(--accent); }
+
+  .row input:checked + .switch::after { transform: translateX(16px); }
+
+  .row input:focus-visible + .switch {
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+  }
+
+  .hint {
+    margin: 12px 2px 10px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .kofi {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px;
+    border: 1px solid var(--card-line);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .kofi:hover {
+    background: rgba(255, 94, 91, 0.12);
+    border-color: var(--kofi);
+    color: var(--kofi);
+  }
+
+  .kofi:focus-visible {
+    outline: 2px solid var(--kofi);
+    outline-offset: 2px;
+  }
+
+  .kofi svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <svg class="logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5l4.6-1.9Z"></path>
+      <line x1="4" y1="20" x2="20" y2="4"></line>
+    </svg>
+    <h1>No AI</h1>
+  </div>
+
+  <div class="card">
+    <label class="row">
+      <input type="checkbox" id="noAi">
+      <span class="switch"></span>
+      <span>Enable</span>
+    </label>
+  </div>
+
+  <p class="hint">Changes apply instantly to open search tabs.</p>
+
+  <a class="kofi" href="https://ko-fi.com/zerothescyther" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+      <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+      <line x1="6" y1="2" x2="6" y2="4"></line>
+      <line x1="10" y1="2" x2="10" y2="4"></line>
+      <line x1="14" y1="2" x2="14" y2="4"></line>
+    </svg>
+    Buy me a coffee
+  </a>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
     "manifest_version": 3,
     "name": "No-AI",
     "version": "1.1",
-    "description": "Block AI Overviews on Google and Brave Search for a cleaner, more focused browsing experience. Get back to traditional search results without AI-generated summaries taking over the page.",
+    "description": "Block AI Overviews on Google and Brave Search for a cleaner, more focused browsing experience.",
     "permissions": ["storage"],
     "icons": {
         "16": "icon16.png",
